@@ -21,6 +21,10 @@ files:
   - backend/prompts.json
   - backend/blacklist.json
   - backend/package.json
+  # backend 的生产依赖由 backend/npm ci 安装；mediabunny 不在根 package.json，需显式收入安装包。
+  - backend/node_modules/mediabunny/**
+  - backend/node_modules/@types/dom-mediacapture-transform/**
+  - backend/node_modules/@types/dom-webcodecs/**
   - backend/plugin-runtime/**
   - backend/plugins/**
   - '!backend/plugins/**/fixtures/**'
