@@ -75,7 +75,7 @@ jobs:
             Remove-Item -Recurse -Force $extractPath
           }
 
-          npx --no-install asar extract $asarPath $extractPath
+          node node_modules/@electron/asar/bin/asar.js extract $asarPath $extractPath
           if ($LASTEXITCODE -ne 0) {
             throw '解包 app.asar 失败'
           }
