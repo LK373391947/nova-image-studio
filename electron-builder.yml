@@ -6,6 +6,10 @@ files:
   - desktop/**
   - frontend/out/**
   - package.json
+  # 后端入口直接 require 的模块，以及 providers 下的全部图像供应商实现。
+  # 不能只列 server.js：漏掉任一相对路径模块都会导致 app.asar 启动时报 MODULE_NOT_FOUND。
+  - backend/*.js
+  - backend/providers/**
   # 后端源码按需列出；生产 node_modules（better-sqlite3/undici/ws，声明在根 package.json
   # dependencies）由 electron-builder 自动收集，server.js 在 asar 内向上解析到根 node_modules。
   # 后端新增生产依赖时必须同步加入根 package.json dependencies。
