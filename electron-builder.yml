@@ -10,9 +10,8 @@ files:
   # 不能只列 server.js：漏掉任一相对路径模块都会导致 app.asar 启动时报 MODULE_NOT_FOUND。
   - backend/*.js
   - backend/providers/**
-  # 后端源码按需列出；生产 node_modules（better-sqlite3/undici/ws，声明在根 package.json
-  # dependencies）由 electron-builder 自动收集，server.js 在 asar 内向上解析到根 node_modules。
-  # 后端新增生产依赖时必须同步加入根 package.json dependencies。
+  # 后端源码按需列出；所有桌面端运行时依赖必须声明在根 package.json dependencies，
+  # 由 electron-builder 从根 node_modules 收集。backend/package.json 保留供独立后端部署使用。
   - backend/server.js
   - backend/cdp.js
   - backend/taobao-extract.js
@@ -21,10 +20,6 @@ files:
   - backend/prompts.json
   - backend/blacklist.json
   - backend/package.json
-  # backend 的生产依赖由 backend/npm ci 安装；mediabunny 不在根 package.json，需显式收入安装包。
-  - backend/node_modules/mediabunny/**
-  - backend/node_modules/@types/dom-mediacapture-transform/**
-  - backend/node_modules/@types/dom-webcodecs/**
   - backend/plugin-runtime/**
   - backend/plugins/**
   - '!backend/plugins/**/fixtures/**'
