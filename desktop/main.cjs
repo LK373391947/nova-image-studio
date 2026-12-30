@@ -124,7 +124,14 @@ function prepareBackendEnv(port) {
   // 插件安装目录放在可写的数据目录中，避免 app.asar 只读。
   // 首次启动复制随包内置插件；目标目录已存在时绝不覆盖，保护用户配置和手动修改。
   const pluginsDir = path.join(dataDir, 'plugins');
-  const bundledPluginsDir = path.join(__dirname, '..', 'backend', 'plugins');
+  // electron-builder 的 asarUnpack 会把 backend/plugins 放到 app.asar.unpacked，
+  // 而不是 app.asar 内。开发模式则仍从项目根目录的 backend/plugins 读取。
+  const appPath = app.getAppPath();
+  const unpackedAppPath = appPath.replace(/\.asar([\\/]|$)/, '.asar.unpacked$1');
+  const unpackedPluginsDir = path.join(unpackedAppPath, 'backend', 'plugins');
+  const bundledPluginsDir = fs.existsSync(unpackedPluginsDir)
+    ? unpackedPluginsDir
+    : path.join(appPath, 'backend', 'plugins');
   fs.mkdirSync(pluginsDir, { recursive: true });
   if (fs.existsSync(bundledPluginsDir)) {
     for (const entry of fs.readdirSync(bundledPluginsDir, { withFileTypes: true })) {
