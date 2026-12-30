@@ -1,0 +1,304 @@
+{
+  "name": "Ccode API",
+  "description": "Official self-hosted high-value API relay",
+  "credential": {
+    "label": "Video API Key"
+  },
+  "sponsor": {
+    "badge": "Nova Official",
+    "summary": "Official self-hosted high-value API relay. Unified platform for text (GPT-6.3 Astra, 6.2 Sol / Gemini 3.8 / DeepSeek / Claude), image (GPT-Image 2–2.6 / Gemini Nano Banana 2.1 & 3 / Grok Imagine 2.0), and 14 video models including Seedance, Wan, Muse and Kling.",
+    "highlights": [
+      "Multi-protocol support: OpenAI, Google Gemini, Anthropic, Grok",
+      "Image presets include GPT-Image 2.6, Gemini Nano Banana 3 (up to 8K, multi-layer, SVG & lossless upscale), and Grok Imagine 2.0 (up to 5 reference images)",
+      "Video generation with first/last frames and multimodal references, up to 60s and 50 reference images."
+    ],
+    "perks": {
+      "title": "Console Token",
+      "description": "Create an API token in the Ccode API console, then use it in \"Models\" for chat/images and in \"Plugins\" for video."
+    },
+    "links": {
+      "Ccode 控制台": "Ccode Console",
+      "API 令牌": "API Token"
+    }
+  },
+  "models": {
+    "seedance-2.5": {
+      "name": "Seedance 2.5",
+      "shortName": "SD 2.5",
+      "description": "480P–4K · 4–30s · 30 images / 10 videos / 10 audio"
+    },
+    "seedance-2.5-flash": {
+      "name": "Seedance 2.5 Flash",
+      "shortName": "SD 2.5 Flash",
+      "description": "480P–720P · 4–30s · 10 images / 5 videos / 5 audio"
+    },
+    "seedance-2.0": {
+      "name": "Seedance 2.0",
+      "shortName": "SD 2.0",
+      "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
+    },
+    "seedance-2.0-fast": {
+      "name": "Seedance 2.0 Fast",
+      "shortName": "SD 2.0 Fast",
+      "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
+    },
+    "seedance-2.0-mini": {
+      "name": "Seedance 2.0 Mini",
+      "shortName": "SD 2.0 Mini",
+      "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
+    },
+    "wan-3": {
+      "name": "Wan 3",
+      "shortName": "Wan 3",
+      "description": "480P–1080P · 4–30s · 10 images / 5 videos / 5 audio"
+    },
+    "wan-4": {
+      "name": "Wan 4 (HappyWan)",
+      "shortName": "Wan 4 (HappyWan)",
+      "description": "480P–1080P · 4–45s · 50 images / 10 videos / 10 audio · First/last frames"
+    },
+    "minimax-h3": {
+      "name": "MiniMax H3",
+      "shortName": "H3",
+      "description": "480P–1440P · 3–15s · 9 images / 3 audio"
+    },
+    "muse-video": {
+      "name": "Muse Video",
+      "shortName": "Muse Video",
+      "description": "720P–1080P · 1–30s · 20 images / 5 videos / 5 audio"
+    },
+    "magi2": {
+      "name": "MAGI 2",
+      "shortName": "MAGI 2",
+      "description": "1080P · 4–30s · 10 images / 5 videos / 5 audio"
+    },
+    "gemini-omni-1.2-flash": {
+      "name": "Omni 1.2 Flash",
+      "shortName": "Omni 1.2 Flash",
+      "description": "360P–4K · 3–15s · 7 images · First frame"
+    },
+    "grok-imagine-video-1.5": {
+      "name": "Grok Imagine Video 1.5",
+      "shortName": "Grok 1.5",
+      "description": "480P–1080P · 1–15s · 14 images · First/last frames · 1080P text or first frame only"
+    },
+    "kling-4.5": {
+      "name": "Kling 4.5",
+      "shortName": "Kling 4.5",
+      "description": "480P–1080P · 4–45s · First/last frames"
+    },
+    "pixverse-v7": {
+      "name": "PixVerse V7",
+      "shortName": "PixVerse V7",
+      "description": "480P–2K · 4–60s · 30 images / 5 videos / 5 audio · First frame"
+    }
+  },
+  "uiSchema": {
+    "modelSelector": {
+      "label": "Model & Tier",
+      "familyLabel": "Ccode Video",
+      "familyDescription": "14 models · 1–60 seconds · up to 4K",
+      "facets": {
+        "tier": {
+          "label": "Tier"
+        },
+        "resolution": {
+          "label": "Resolution"
+        }
+      },
+      "facetOptions": {
+        "tier": {
+          "seedance-2.5": {
+            "label": "SD 2.5",
+            "fullLabel": "Seedance 2.5",
+            "description": "480P–4K · 4–30s · 30 images / 10 videos / 10 audio"
+          },
+          "seedance-2.5-flash": {
+            "label": "SD 2.5 Flash",
+            "fullLabel": "Seedance 2.5 Flash",
+            "description": "480P–720P · 4–30s · 10 images / 5 videos / 5 audio"
+          },
+          "seedance-2.0": {
+            "label": "SD 2.0",
+            "fullLabel": "Seedance 2.0",
+            "description": "480P–4K · 4–15s · 9 images / 3 videos / 3 audio"
+          },
+          "seedance-2.0-fast": {
+            "label": "SD 2.0 Fast",
+            "fullLabel": "Seedance 2.0 Fast",
+            "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
+          },
+          "seedance-2.0-mini": {
+            "label": "SD 2.0 Mini",
+            "fullLabel": "Seedance 2.0 Mini",
+            "description": "480P–720P · 4–15s · 9 images / 3 videos / 3 audio"
+          },
+          "wan-3": {
+            "label": "Wan 3",
+            "fullLabel": "Wan 3",
+            "description": "480P–1080P · 4–30s · 10 images / 5 videos / 5 audio"
+          },
+          "wan-4": {
+            "label": "Wan 4 (HappyWan)",
+            "fullLabel": "Wan 4 (HappyWan)",
+            "description": "480P–1080P · 4–45s · 50 images / 10 videos / 10 audio · First/last frames"
+          },
+          "minimax-h3": {
+            "label": "H3",
+            "fullLabel": "MiniMax H3",
+            "description": "480P–1440P · 3–15s · 9 images / 3 audio"
+          },
+          "muse-video": {
+            "label": "Muse Video",
+            "fullLabel": "Muse Video",
+            "description": "720P–1080P · 1–30s · 20 images / 5 videos / 5 audio"
+          },
+          "magi2": {
+            "label": "MAGI 2",
+            "fullLabel": "MAGI 2",
+            "description": "1080P · 4–30s · 10 images / 5 videos / 5 audio"
+          },
+          "gemini-omni-1.2-flash": {
+            "label": "Omni 1.2 Flash",
+            "fullLabel": "Omni 1.2 Flash",
+            "description": "360P–4K · 3–15s · 7 images · First frame"
+          },
+          "grok-imagine-video-1.5": {
+            "label": "Grok 1.5",
+            "fullLabel": "Grok Imagine Video 1.5",
+            "description": "480P–1080P · 1–15s · 14 images · First/last frames · 1080P text or first frame only"
+          },
+          "kling-4.5": {
+            "label": "Kling 4.5",
+            "fullLabel": "Kling 4.5",
+            "description": "480P–1080P · 4–45s · First/last frames"
+          },
+          "pixverse-v7": {
+            "label": "PixVerse V7",
+            "fullLabel": "PixVerse V7",
+            "description": "480P–2K · 4–60s · 30 images / 5 videos / 5 audio · First frame"
+          }
+        },
+        "resolution": {
+          "480P": {
+            "label": "480P"
+          },
+          "720P": {
+            "label": "720P"
+          },
+          "1080P": {
+            "label": "1080P"
+          },
+          "4K": {
+            "label": "4K"
+          }
+        }
+      }
+    },
+    "fields": {
+      "style": { "label": "Performance style", "options": {
+        "1": { "label": "1 · Subtle expressions" }, "2": { "label": "2 · Subtle expressions" },
+        "3": { "label": "3 · Dynamic action" }, "4": { "label": "4 · Dynamic action" }
+      } },
+      "seed": { "label": "Seed", "placeholder": "Random if empty, 0–2147483647" },
+      "negativePrompt": { "label": "Negative prompt", "placeholder": "Describe what to avoid" },
+      "extendSource": { "label": "Extend from", "options": { "upload": { "label": "Uploaded video" }, "task": { "label": "Previous task" } } },
+      "previousTaskId": { "label": "Source task ID", "placeholder": "Select a previous task or enter its upstream ID" },
+      "arrangement": { "label": "Shot layout", "options": {
+        "single": { "label": "Single shot" }, "scenes": { "label": "Multiple scenes" }, "keyframes": { "label": "Keyframe timeline" }
+      } },
+      "scenes": { "label": "Scene" },
+      "keyframes": { "label": "Keyframe" },
+      "generateAudio": { "label": "Generate synchronized audio" },
+      "audioPrompt": { "label": "Audio prompt", "placeholder": "Describe ambience and sound effects" },
+      "watermark": { "label": "Add watermark" },
+      "returnLastFrame": { "label": "Return last frame" },
+      "draftTaskId": { "label": "Draft ID" },
+      "mode": {
+        "label": "Generation Mode",
+        "options": {
+          "multi-reference": {
+            "label": "Omni Reference",
+            "description": "Guide generation with reference images / videos / audios; leave empty for pure text-to-video"
+          },
+          "first-last-frame": {
+            "label": "First / Last Frame",
+            "description": "Specify the starting frame and an optional ending frame"
+          },
+          "first-frame": {
+            "label": "First frame"
+          },
+          "edit": {
+            "label": "Video edit"
+          },
+          "extend": {
+            "label": "Video extension"
+          }
+        }
+      },
+      "aspectRatio": {
+        "label": "Aspect Ratio",
+        "options": {
+          "16:9": {
+            "label": "16:9",
+            "description": "Landscape · Desktop & TV widescreen"
+          },
+          "9:16": {
+            "label": "9:16",
+            "description": "Portrait · Short-form mobile video"
+          },
+          "1:1": {
+            "label": "1:1",
+            "description": "Square · Social feed posts"
+          },
+          "3:4": {
+            "label": "3:4",
+            "description": "Tablet & portrait social frame"
+          },
+          "4:3": {
+            "label": "4:3",
+            "description": "Classic display ratio"
+          },
+          "21:9": {
+            "label": "21:9",
+            "description": "Cinematic ultrawide"
+          }
+        }
+      },
+      "seconds": {
+        "label": "Duration",
+        "suffix": "s"
+      },
+      "firstFrame": {
+        "label": "First Frame",
+        "hint": "Starting frame"
+      },
+      "lastFrame": {
+        "label": "Last Frame",
+        "hint": "Ending frame · Optional"
+      },
+      "multiImage": {
+        "label": "Reference Images",
+        "hint": "Optional reference images to guide visual style and subjects; drag & drop supported."
+      },
+      "multiVideo": {
+        "label": "Reference Videos"
+      },
+      "multiAudio": {
+        "label": "Reference Audios"
+      },
+      "prompt": {
+        "label": "Prompt",
+        "placeholder": "Describe the video you want to generate, e.g.: A drone flying through a neon-lit cyberpunk street in the rain, cinematic camera work, detailed puddle reflections...",
+        "presets": [
+          "Cinematic camera movement, 4K ultra HD, soft lighting, shallow depth of field",
+          "Epic sunset time-lapse, flowing golden clouds, majestic natural landscape",
+          "Cyberpunk neon street, rainy night puddle reflections, cinematic mood",
+          "Detailed macro close-up, shimmering bokeh, crisp textures",
+          "Exquisite anime style, dreamy dynamic lighting, expressive character",
+          "High-speed slow motion, splashing water droplets, dramatic visual impact"
+        ]
+      }
+    }
+  }
+}

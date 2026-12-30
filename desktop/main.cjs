@@ -120,6 +120,27 @@ function prepareBackendEnv(port) {
   // 位于只读的 app.asar 内（且 backend/data 被 electron-builder 排除），
   // 上传时会直接 ENOTDIR。
   process.env.NOVA_PLUGIN_MEDIA_DIR = path.join(dataDir, 'plugin-media');
+
+  // 插件安装目录放在可写的数据目录中，避免 app.asar 只读。
+  // 首次启动复制随包内置插件；目标目录已存在时绝不覆盖，保护用户配置和手动修改。
+  const pluginsDir = path.join(dataDir, 'plugins');
+  const bundledPluginsDir = path.join(__dirname, '..', 'backend', 'plugins');
+  fs.mkdirSync(pluginsDir, { recursive: true });
+  if (fs.existsSync(bundledPluginsDir)) {
+    for (const entry of fs.readdirSync(bundledPluginsDir, { withFileTypes: true })) {
+      if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name.startsWith('_')) continue;
+      const source = path.join(bundledPluginsDir, entry.name);
+      const target = path.join(pluginsDir, entry.name);
+      if (fs.existsSync(target)) continue;
+      try {
+        fs.cpSync(source, target, { recursive: true, errorOnExist: true, force: false });
+        console.log(`[plugins] 已安装内置插件 ${entry.name}`);
+      } catch (error) {
+        console.warn(`[plugins] 内置插件 ${entry.name} 初始化失败：`, error && error.message);
+      }
+    }
+  }
+  process.env.NOVA_PLUGINS_DIR = pluginsDir;
   // 桌面单机版默认开启 CDP：Agent 的 browser_* 工具依赖 /api/nova/cdp/*。
   // 未连接时默认允许自动拉起独立调试浏览器；用户可显式设 false 关闭。
   // 安全边界不变：只监听 127.0.0.1，且 authorizeCdpRequest 只放行回环来源。

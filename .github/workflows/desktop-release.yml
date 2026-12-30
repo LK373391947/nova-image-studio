@@ -100,6 +100,24 @@ jobs:
             throw '打包后的 backend/media-duration.js 无法加载 mediabunny'
           }
 
+          # 验证随包 Ccode 插件结构完整，并通过真实注册表加载（含能力和失败列表）。
+          $pluginFiles = @(
+            'backend/plugins/ccode/manifest.json',
+            'backend/plugins/ccode/index.js',
+            'backend/plugins/ccode/ui.schema.json',
+            'backend/plugins/ccode/locales/en.json'
+          )
+          foreach ($relativePath in $pluginFiles) {
+            if (-not (Test-Path (Join-Path $extractPath $relativePath))) {
+              throw "安装包缺少内置插件文件：$relativePath"
+            }
+          }
+
+          node -e 'const path=require("node:path"); process.env.NOVA_PLUGINS_DIR=path.join(process.argv[1],"backend","plugins"); const registry=require(path.join(process.argv[1],"backend","plugin-runtime","registry.js")); const state=registry.describeRegistryForClient(); const ccode=state.plugins.find(p=>p.id==="ccode"); if(!ccode) throw new Error("Ccode 未被插件注册表加载"); if(!ccode.capabilities.includes("video")||!ccode.capabilities.includes("image")||!ccode.capabilities.includes("text")) throw new Error("Ccode 能力声明不完整"); if(state.failures.length) throw new Error("插件加载失败: "+JSON.stringify(state.failures)); console.log("Packaged plugin runtime check passed: Ccode "+ccode.version+" / "+ccode.capabilities.join(", "));' $extractPath
+          if ($LASTEXITCODE -ne 0) {
+            throw '打包后的插件注册表未能正确加载 Ccode'
+          }
+
       # 手动运行时也必须能在 Actions 页面下载构建结果
       - name: 上传工作流构建产物
         uses: actions/upload-artifact@v4
