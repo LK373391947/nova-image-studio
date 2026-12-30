@@ -1,11 +1,11 @@
-# 桌面版（Electron）发布流水线
+# Nova Image Studio 桌面版构建与发布
 #
-# 触发方式：推送 v* 标签（如 v3.2.0）或在 Actions 页面手动 workflow_dispatch。
-# 产物：macOS（.dmg / .zip）与 Windows（.exe）安装包，推送标签时自动上传到对应 tag 的 GitHub Release。
+# 推送 v* 标签：构建 Windows/macOS 安装包并发布到 GitHub Release。
+# Actions 手动运行：构建后上传可下载的 workflow artifacts，不需要创建正式 Release。
 #
-# 注意：本流水线未配置任何代码签名 / 公证证书——
-#   - macOS：首次打开需在 Finder 中右键 →「打开」（或在 系统设置 → 隐私与安全性 中允许）；
-#   - Windows：安装/运行时会出现 SmartScreen 提示，需选择「仍要运行」。
+# 未配置代码签名/公证证书：
+# - Windows 首次运行可能出现 SmartScreen 提示。
+# - macOS 首次打开可能需要在 Finder 中右键选择“打开”。
 
 name: desktop-release
 
@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: '已有发布标签（留空则只构建）'
+        description: '已有发布标签（留空则只构建并上传工作流产物）'
         required: false
         type: string
 
@@ -25,18 +25,20 @@ permissions:
 
 jobs:
   release:
-    name: 构建桌面安装包（${{ matrix.os }}）
+    name: 桌面版构建（${{ matrix.os }}）
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
+      - name: 检出源码
+        uses: actions/checkout@v4
         with:
           ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
 
-      - uses: actions/setup-node@v4
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
@@ -45,30 +47,46 @@ jobs:
             frontend/package-lock.json
             backend/package-lock.json
 
-      # 安装根依赖（electron / electron-builder 等 devDependencies）
-      - run: npm install
+      - name: 安装桌面构建依赖
+        run: npm ci
 
-      # 构建前端静态产物（frontend/out，会被打进桌面壳）
-      - run: cd frontend && npm install && npm run build
+      - name: 安装并构建前端
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
 
-      # better-sqlite3 原生模块在当前平台本地编译，electron-builder 打包时会按 Electron ABI 重建
-      - run: cd backend && npm ci --omit=dev
+      - name: 安装后端生产依赖
+        working-directory: backend
+        run: npm ci --omit=dev
 
-      - name: 构建 macOS 安装包
+      - name: 构建 macOS 桌面版
         if: runner.os == 'macOS'
         run: npx electron-builder --config electron-builder.yml --mac --publish never
 
-      - name: 构建 Windows 安装包
+      - name: 构建 Windows 桌面版
         if: runner.os == 'Windows'
         run: npx electron-builder --config electron-builder.yml --win --publish never
 
-      # 推送标签或手动指定已有标签时上传 Release
-      - name: 上传到 GitHub Release
+      # 手动运行时也必须能在 Actions 页面下载构建结果
+      - name: 上传工作流构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nova-Image-Studio-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      # 推送标签或手动指定已有标签时，再同步到 GitHub Release
+      - name: 发布到 GitHub Release
         if: startsWith(github.ref, 'refs/tags/') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           files: |
+            release/*.exe
             release/*.dmg
             release/*.zip
-            release/*.exe
